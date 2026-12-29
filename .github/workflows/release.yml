@@ -62,5 +62,16 @@ jobs:
       sparsify_compress: true
       runtime_smoke_login_user: alpaquita
       publish: ${{ inputs.publish == true || github.event_name == 'push' }}
-      sync_latest: true
+      sync_latest: false   # latest/ moves once, in the promote job, when both variants passed
+    secrets: inherit
+
+  # latest/ serves both variants from one version: move it only when each of them is
+  # published, validated and boot-tested.
+  promote:
+    needs: [resolve-version, build]
+    if: ${{ inputs.publish == true || github.event_name == 'push' }}
+    uses: open-img-cloud/.github/.github/workflows/promote-latest.yml@main
+    with:
+      os_name: alpaquita-linux
+      version: ${{ needs.resolve-version.outputs.version }}
     secrets: inherit
