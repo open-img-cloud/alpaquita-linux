@@ -21,10 +21,11 @@
   <a href="https://github.com/open-img-cloud/alpaquita-linux/issues">Report an issue</a>
 </p>
 
-Alpaquita Linux cloud image (qcow2) for **OpenStack** and **Proxmox**: the BellSoft Alpaquita
-Stream image, verified, made ready for both clouds with the same rules as every
-[openimages.cloud](https://openimages.cloud) image, signed with Sigstore cosign and boot-tested
-on a real OpenStack before it is published. Two C library variants are built from each release.
+Alpaquita Linux cloud image (qcow2) for **OpenStack** and **Proxmox**: the BellSoft Alpaquita Stream
+image, verified, made ready for both clouds with the same rules as every
+[openimages.cloud](https://openimages.cloud) image, signed with Sigstore cosign and boot-tested on a
+real OpenStack before it becomes the `latest/` version. Two C library variants are built from each
+release.
 
 ## At a glance
 
